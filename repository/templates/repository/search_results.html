@@ -1,0 +1,40 @@
+{% extends 'repository/base.html' %}
+
+{% block title %}Search Documents{% endblock %}
+
+{% block content %}
+    <h1>Search Documents</h1>
+
+    <form action="{% url 'search_results' %}" method="get" class="search-form">
+        <input type="text" name="q" placeholder="Search for content inside any document..." value="{{ query|default_if_none:'' }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="results-container">
+        {% if query %}
+            <h2>Results for "{{ query }}"</h2>
+            {% if documents %}
+                {% for doc in documents %}
+                    <div class="result-item">
+                        <a class="result-link" href="{% url 'document_viewer' doc.id %}?q={{ query }}">{{ doc.get_filename }}</a>
+                        <p class="folder-info">In collection: {{ doc.folder.folder_name }} | Uploaded on: {{ doc.folder.uploaded_at|date:"d M Y" }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-state">No documents found matching your query.</p>
+            {% endif %}
+        {% else %}
+            <p class="empty-state">Enter a term to search for documents.</p>
+        {% endif %}
+    </div>
+    <style>
+        .search-form { display: flex; gap: 10px; margin-bottom: 30px; }
+        .search-form input[type="text"] { flex-grow: 1; padding: 12px 15px; font-size: 16px; border-radius: 8px; border: 1px solid #ddd; }
+        .search-form button { padding: 12px 25px; font-size: 16px; background-color: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; }
+        .result-item { padding: 15px; border-bottom: 1px solid #e9ebee; }
+        .result-link { text-decoration: none; color: #0056b3; font-weight: 600; font-size: 1.1em; }
+        .folder-info { font-size: 0.9em; color: #606770; margin-top: 5px; }
+        .empty-state { text-align: center; color: #606770; padding: 40px 20px; }
+    </style>
+{% endblock %}
+

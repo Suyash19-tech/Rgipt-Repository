@@ -1,0 +1,44 @@
+{% extends 'repository/base.html' %}
+
+{% block title %}Create Account{% endblock %}
+
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+        <fieldset class="form-group">
+            <legend class="border-bottom mb-4">Join Today</legend>
+            {{ form.as_p }}
+        </fieldset>
+        <div class="form-group">
+            <button class="submit-btn" type="submit">Sign Up</button>
+        </div>
+    </form>
+    <div class="border-top pt-3">
+        <small class="text-muted">
+            Already Have An Account? <a class="ml-2" href="{% url 'login' %}">Sign In</a>
+        </small>
+    </div>
+    <style>
+        /* Simple styling for the form */
+        .form-group { margin-bottom: 1rem; }
+        .submit-btn {
+            background-color: #007bff; color: white; padding: 12px 25px; border: none;
+            border-radius: 8px; font-size: 16px; cursor: pointer; transition: background-color 0.2s;
+        }
+        .submit-btn:hover { background-color: #0056b3; }
+        .border-bottom { border-bottom: 1px solid #dee2e6; margin-bottom: 1.5rem !important; padding-bottom: 0.5rem; }
+        .border-top { border-top: 1px solid #dee2e6 !important; }
+        .pt-3 { padding-top: 1rem !important; }
+        .ml-2 { margin-left: 0.5rem !important; }
+        form p { margin-bottom: 1rem; }
+        form label { font-weight: 600; display: block; margin-bottom: 5px; }
+        form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+    </style>
+{% endblock %}
+

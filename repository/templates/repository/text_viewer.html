@@ -1,0 +1,27 @@
+{% extends 'repository/base.html' %}
+
+{% block title %}{{ document.get_filename }}{% endblock %}
+
+{% block content %}
+    <h1>{{ document.get_filename }}</h1>
+    <hr style="border: 0; border-top: 1px solid #ddd; margin-bottom: 25px;">
+    
+    <div class="text-content-container">
+        <!-- The <pre> tag preserves whitespace and line breaks from the text file -->
+        <pre>{{ document.searchable_text }}</pre>
+    </div>
+
+    <style>
+        .text-content-container {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            white-space: pre-wrap; /* Allows long lines to wrap */
+            word-wrap: break-word;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+{% endblock %}

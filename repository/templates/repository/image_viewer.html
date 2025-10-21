@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ document.get_filename }}</title>
+    <style>
+        body { margin: 0; background-color: #2e2e2e; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        img { max-width: 90%; max-height: 90%; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+    <img src="{{ document.file.url }}" alt="{{ document.get_filename }}">
+</body>
+</html>

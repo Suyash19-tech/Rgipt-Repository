@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ document.get_filename }}</title>
+    <!-- PDF.js library and components -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.worker.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf_viewer.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf_viewer.js"></script>
+
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #525659; margin: 0; }
+        .toolbar { background-color: #333; padding: 8px; color: white; position: fixed; top: 0; width: 100%; z-index: 1000; display: flex; align-items: center; gap: 15px; box-sizing: border-box; }
+        .toolbar-item { display: flex; align-items: center; }
+        .toolbar-item button, .toolbar-item input { color: white; background-color: #555; border: 1px solid #666; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+        .toolbar-item button:hover { background-color: #777; }
+        .toolbar-item input[type="text"] { background-color: #444; width: 150px; }
+        .toolbar-item span { margin: 0 10px; font-size: 14px; }
+        #viewerContainer { position: absolute; overflow: auto; width: 100%; top: 50px; bottom: 0; }
+        #viewer { text-align: center; }
+        /* PDF.js uses this class for the main highlight */
+        .highlight.selected { background-color: rgba(255, 165, 0, 0.4); }
+        /* PDF.js uses this class for all other highlights */
+        .highlight { background-color: rgba(255, 255, 0, 0.4); }
+    </style>
+</head>
+<body>
+
+<div class="toolbar">
+    <div class="toolbar-item">
+        <button id="prevPage">‹</button>
+        <span>Page: <span id="pageNumber"></span> / <span id="numPages"></span></span>
+        <button id="nextPage">›</button>
+    </div>
+    <div class="toolbar-item">
+        <input type="text" id="searchInput" placeholder="Search in document...">
+        <button id="findBtn">Find</button>
+    </div>
+    <div class="toolbar-item">
+        <button id="prevMatch">▲ Previous</button>
+        <button id="nextMatch">▼ Next</button>
+        <span id="matchCounter"></span>
+    </div>
+</div>
+
+<div id="viewerContainer">
+    <div id="viewer" class="pdfViewer"></div>
+</div>
+
+<script id="document-data" type="application/json">
+{
+    "fileUrl": "{{ document.file.url }}"
+}
+</script>
+
+<script>
+    const docData = JSON.parse(document.getElementById('document-data').textContent);
+    const url = docData.fileUrl;
+    const { pdfjsLib, pdfjsViewer } = window;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.worker.min.js`;
+
+    const viewerContainer = document.getElementById('viewerContainer');
+    const eventBus = new pdfjsViewer.EventBus();
+
+    const pdfLinkService = new pdfjsViewer.PDFLinkService({ eventBus });
+    const pdfFindController = new pdfjsViewer.PDFFindController({ eventBus, linkService: pdfLinkService });
+    
+    const pdfViewer = new pdfjsViewer.PDFViewer({
+      container: viewerContainer,
+      eventBus: eventBus,
+      linkService: pdfLinkService,
+      findController: pdfFindController,
+    });
+    pdfLinkService.setViewer(pdfViewer);
+
+    eventBus.on("pagesinit", () => pdfViewer.currentScaleValue = "page-width");
+    
+    // --- Get initial search query from URL ---
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialSearchQuery = urlParams.get('q') || '';
+    document.getElementById('searchInput').value = initialSearchQuery;
+
+    async function loadDocument() {
+      const pdf = await pdfjsLib.getDocument(url).promise;
+      pdfViewer.setDocument(pdf);
+      pdfLinkService.setDocument(pdf, null);
+      document.getElementById('numPages').textContent = pdf.numPages;
+    }
+    
+    function performSearch() {
+        const query = document.getElementById('searchInput').value;
+        if (!query) return;
+
+        pdfFindController.executeCommand('find', {
+            query: query,
+            phraseSearch: true,
+            highlightAll: true,
+            caseSensitive: false,
+        });
+    }
+
+    // --- Event Listeners for UI ---
+    document.getElementById('findBtn').addEventListener('click', performSearch);
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') performSearch();
+    });
+    
+    document.getElementById('prevPage').addEventListener('click', () => {
+      if (pdfViewer.currentPageNumber > 1) pdfViewer.currentPageNumber--;
+    });
+    document.getElementById('nextPage').addEventListener('click', () => {
+      if (pdfViewer.currentPageNumber < pdfViewer.pagesCount) pdfViewer.currentPageNumber++;
+    });
+
+    document.getElementById('prevMatch').addEventListener('click', () => {
+        pdfFindController.executeCommand('findprevious', {
+            query: document.getElementById('searchInput').value,
+            phraseSearch: true,
+            highlightAll: true,
+            caseSensitive: false,
+        });
+    });
+    document.getElementById('nextMatch').addEventListener('click', () => {
+        pdfFindController.executeCommand('findagain', {
+            query: document.getElementById('searchInput').value,
+            phraseSearch: true,
+            highlightAll: true,
+            caseSensitive: false,
+        });
+    });
+
+    eventBus.on('pagechanging', (evt) => {
+        document.getElementById('pageNumber').textContent = evt.pageNumber;
+    });
+
+    // Update match count in the UI
+    eventBus.on('updatefindmatchescount', (evt) => {
+        const counter = document.getElementById('matchCounter');
+        if (evt.matchesCount.total > 0) {
+            counter.textContent = `${evt.matchesCount.current} of ${evt.matchesCount.total}`;
+        } else {
+            counter.textContent = "Not found";
+        }
+    });
+    
+    // Auto-search when the document finishes loading
+    eventBus.on('documentloaded', () => {
+        if (initialSearchQuery) {
+            performSearch();
+        }
+    });
+
+    // --- Start everything ---
+    loadDocument();
+
+</script>
+</body>
+</html>
+

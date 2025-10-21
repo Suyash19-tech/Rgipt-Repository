@@ -1,0 +1,22 @@
+Django
+
+Ignore log files, compiled Python files, and local settings.
+
+*.log
+*.pot
+*.pyc
+pycache/
+local_settings.py
+db.sqlite3
+
+Ignore user-uploaded files.
+
+media/
+
+Virtual Environment
+
+Ignore the entire virtual environment folder.
+
+venv/
+env/
+ENV/

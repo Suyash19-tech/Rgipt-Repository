@@ -1,0 +1,93 @@
+Tantra – A Short Film Project Proposal
+1. Title & Abstract
+Title: Tantra​
+Abstract:​
+Tantra is a short horror-thriller film centered around four college friends whose carefree
+hostel life takes a terrifying turn during their exam days. Blending themes of friendship, exam
+anxiety, and supernatural mystery, the film explores how ordinary student experiences can
+suddenly transform into psychological horror.
+The project highlights how multimedia storytelling—through sound, visuals, and
+post-production effects—can immerse viewers in an intense cinematic experience.
+
+2. Story Summary
+The short film Tantra revolves around four friends who have just begun their college journey.
+While preparing for their final exam, they encounter unusual events that disturb their routine.
+One of the friends, Rahul, begins to behave strangely after visiting a certain hostel
+room—Room E-601.
+The group initially dismisses the changes as exam stress, but soon they begin to sense that
+something darker is connected to that room. Mysterious objects, eerie reflections, and
+unsettling incidents start unfolding, pulling the friends into a psychological and supernatural
+trap.
+As the story progresses, their bond is tested against fear, paranoia, and forces they cannot
+fully understand. The film ends on a cliffhanger, hinting that the mystery of Room E-601 is far
+from over.
+
+3. Problem Statement & Relevance
+●​ Issue: Student life is often shown as either carefree fun or stressful exams. Rarely
+do films capture the psychological tension, paranoia, and hidden fears that blend
+into this phase.
+●​ Relevance: Horror as a genre allows us to metaphorically present anxiety,
+paranoia, and group psychology in extreme situations.
+
+●​ Why Multimedia Film? A film allows the use of visual cues (lighting, mirror
+symbolism, set design), audio (suspense music, sudden silences, distorted
+sounds), and editing (cuts, color grading, VFX) to intensify emotions beyond what
+text or theater alone could achieve.
+
+4. Related Research & Technologies
+1.​ The Role of Sound in Horror Films
+○​ Research shows that unsettling soundscapes (distorted frequencies, sudden
+silences, crescendos) directly enhance the fear response in viewers.
+○​ Reference: Tan, S-L., Spackman, M., & Bezdek, M. The Psychology of Music
+in Multimedia. Oxford University Press, 2017.
+2.​ Narrative Structures in Short Horror Films
+○​ Minimal characters, confined locations, and symbolic objects (like candles
+and mirrors) are powerful in creating suspense.
+○​ Reference: Bordwell, D. & Thompson, K. Film Art: An Introduction.
+McGraw-Hill, 2016.
+3.​ Horror as a Reflection of Psychological Stress
+○​ Horror media often represents underlying anxieties (fear of failure, isolation,
+paranoia) in symbolic forms.
+○​ Reference: Clover, C.J. Men, Women, and Chainsaws: Gender in the Modern
+Horror Film. Princeton University Press, 1992.
+4.​ Digital Filmmaking & Democratization
+○​ Modern software (e.g., DaVinci Resolve, Adobe Premiere) has made
+professional-quality horror storytelling possible even for independent and
+student filmmakers.
+○​ Reference: Holben, J., “The Democratization of Filmmaking through Digital
+Technology.” Journal of Media Studies, 2019.
+
+5. Software & Hardware
+Hardware
+●​
+●​
+●​
+●​
+
+Camera/Smartphone with 4K support – to capture cinematic quality visuals.
+Tripod – stable shots during horror sequences.
+Microphones (Lavalier/Shotgun) – for clear dialogues and eerie sound capture.
+Laptop/PC – for editing, color grading, and sound design.
+
+Software
+●​ Video Editing: DaVinci Resolve (free) / Adobe Premiere Pro.
+●​ Sound Mixing: Audacity (free) / FL Studio.
+●​ Visual Effects: Adobe After Effects (for mirror reflection & supernatural elements).
+
+Justification: These tools are industry-standard but accessible. Free/open-source
+alternatives ensure budget-friendliness without compromising cinematic quality.
+
+6. Demo Goal & Expected Impact
+Demo Goal
+The demo will showcase:
+●​ The title card “Tantra” with horror typography.
+●​ The mirror scene where Rahul’s sinister smile is revealed.
+●​ Use of cinematic sound design, lighting effects, and editing to create suspense.
+
+Expected Impact
+●​ Engage audiences by connecting relatable student life with psychological horror.
+●​ Demonstrate the power of multimedia storytelling in evoking emotion and tension.
+●​ Build a foundation for exploring larger themes in horror filmmaking (psychological
+trauma, supernatural folklore).
+
+
